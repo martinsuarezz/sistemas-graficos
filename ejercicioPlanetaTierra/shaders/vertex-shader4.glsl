@@ -42,8 +42,7 @@
             // **************** EDITAR A PARTIR DE AQUI *******************************
             
             if (textureColor.y > textureColor.z || textureColor.x > .8){
-                position=position * 1.04;
-                textureColor = vec4(1, 1, textureColor.z, textureColor.a);
+                position=position * 1.05;
             }
             else{
                 position=position + (position * (sin(30.0 * position.x - 20.0 * time) + sin(-20.0 * position.y - 20.0 * time)) * 0.02);
