@@ -29,7 +29,6 @@
 var superficie3D;
 var mallaDeTriangulos;
 var isMobile = /Android|webOS|iPhone|iPad|iPod/i.test(navigator.userAgent);
-isMobile = true;
 
 var filas=100;
 var columnas=100;
