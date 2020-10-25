@@ -33,6 +33,8 @@ var isMobile = /Android|webOS|iPhone|iPad|iPod/i.test(navigator.userAgent);
 var filas=100;
 var columnas=100;
 
+var diferencial=0.01;
+
 var Options = function() {
     this.distanciaCamara = 3;
     this.alturaCamara = 2;
@@ -125,7 +127,11 @@ function TuboSenoidal(amplitudOnda, longitudOnda, radio, altura){
     }
 
     this.getNormal=function(u,v){
-        return [0,0,1];
+        var tan1 = this.getPosicion(u + diferencial,v);
+        var tan2 = this.getPosicion(u,v + diferencial);
+        var vec_normal = vec3.create();
+        vec3.cross(vec_normal, tan1, tan2);
+        return vec_normal;
     }
 
     this.getCoordenadasTextura=function(u,v){
@@ -177,8 +183,6 @@ function generarSuperficie(superficie,filas,columnas){
         indexBuffer.push(getIndex(i + 1, columnas));
         indexBuffer.push(getIndex(i + 1, 0));
     }
-    indexBuffer.pop();
-    indexBuffer.pop();
     
     // Creación e Inicialización de los buffers
 
