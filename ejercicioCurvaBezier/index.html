@@ -1,0 +1,81 @@
+<!DOCTYPE html>	
+<html>
+<style>
+
+
+	body{
+		background-color:#CCCCCC;
+		font-family:arial;
+		font-size:16px;
+		
+	}
+
+	#container{
+	}
+
+	#svg{
+		background-image: url("s.png");	
+		border:1px solid black;
+        display: inline-block;
+		
+		
+	}
+
+	#info{
+        padding: 30px;
+        vertical-align: top;;       
+        min-width: 200px;;
+        
+		
+		border:1px solid black;
+        display: inline-block;
+	}
+    #container{
+        display: block;
+        text-align: center;
+    }
+</style>
+<script src="js/jquery.min.js"></script>
+
+<body>
+
+	
+    <div id="container">
+	<svg  id="svg" width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" fill="transparent">
+	
+		  <!-- Dibuja una curva Bezier cubica -->
+          <path d="M 600 87 C 600 100, 600 100, 600 304, C 585 304, 585 304, 582 304, C 554 68, 296 85, 298 229,
+                C 318 318, 460 350, 555 425, C 750 551, 600 835, 300 712, C 260 704, 255 704, 247 743, 
+                C 235 743, 235 743, 230 743, C 230 550, 230 550, 230 528, C 248 528, 248 528, 247 528,
+                C 245 700, 496 780, 556 632, C 600 500, 300 440, 237 313, C 175 150, 345 35, 507 108,
+                C 520 115, 576 145, 583 87, C 599 87, 599 87, 600 87" stroke="red" fill="transparent"/>
+		
+		  <!-- Dibuja el grafo de control !-->
+		  <!-- <path d="M 100 100 L 100 500 L 700 500 L 700 100" stroke="blue" fill="transparent"/> !-->
+	
+	</svg>	
+        <div id="info">
+        -
+        </div>
+        <br>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths">Referencia: SVG Paths<a/>
+    </div>
+	
+
+    
+        
+    <script>
+
+        $("#svg").mousemove(function(e){
+        
+            var x=e.pageX;
+            var y=e.pageY;
+            
+            $("#info").html("x:"+x+" y:"+y);
+        });
+
+    </script>
+
+</body>
+</html>
+
